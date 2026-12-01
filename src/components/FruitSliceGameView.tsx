@@ -140,7 +140,7 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex flex-col w-full h-[100dvh] bg-[#1b1008] text-amber-50 overflow-hidden overscroll-none select-none touch-none">
       {/* Compact Top Arcade HUD */}
-      <header className="relative z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 h-14 shrink-0 bg-[#22140b]/95 border-b border-amber-200/12">
+      <header className="arcade-header relative z-30 flex items-center justify-between gap-2 px-2.5 sm:px-6 h-14 shrink-0 bg-[#22140b]/95 border-b border-amber-200/12">
         {/* Left Zone: Back to Website + Score */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
@@ -254,21 +254,21 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
 
         {/* TITLE MENU OVERLAY */}
         {gameState === 'TITLE_MENU' && (
-          <div className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-[#120904]/60 backdrop-blur-[2px]">
-            <section className="animate-pop-in w-full max-w-md rounded-2xl bg-[#24150c]/95 border border-amber-200/18 shadow-2xl p-6 sm:p-8 text-center">
-              <div className="flex justify-center mb-3">
+          <div className="arcade-title-overlay absolute inset-0 z-20 flex items-center justify-center p-3 sm:p-4 bg-[#120904]/60 backdrop-blur-[2px]">
+            <section className="arcade-title-card animate-pop-in w-full max-w-sm sm:max-w-md rounded-2xl bg-[#24150c]/95 border border-amber-200/18 shadow-2xl p-5 sm:p-8 text-center">
+              <div className="arcade-title-emblem flex justify-center mb-3">
                 <FruitEmblem className="w-24 h-24 sm:w-28 sm:h-28" />
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-50 text-balance">
+              <h1 className="arcade-title-heading font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-50 text-balance">
                 Fruit Slice Arcade
               </h1>
 
-              <p className="mt-2.5 text-sm sm:text-base text-amber-100/80 leading-relaxed">
+              <p className="arcade-title-copy mt-2.5 text-sm sm:text-base text-amber-100/80 leading-relaxed">
                 Swipe your finger across flying fruits before the 60-second clock runs out.
               </p>
 
-              <div className="mt-5 pt-4 border-t border-amber-200/12 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-amber-200/80">
+              <div className="arcade-title-rules mt-5 pt-4 border-t border-amber-200/12 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-amber-200/80">
                 <span>60s Round</span>
                 <span aria-hidden="true">·</span>
                 <span>3+ Swipe Combo Bonus</span>
@@ -285,7 +285,7 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col gap-3">
+              <div className="arcade-title-actions mt-6 flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={startNewGame}
