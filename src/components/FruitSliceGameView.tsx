@@ -13,6 +13,7 @@ import { FruitEmblem } from './FruitEmblem';
 import { GameCanvas, HudSnapshot } from './GameCanvas';
 import { soundEngine } from '../game/sound';
 import { GameState, GameSummary } from '../game/types';
+import { initializeCrazyGamesSdk, reportCrazyGamesGameplayState } from '../game/crazyGamesSdk';
 
 export const BEST_SCORE_KEY = 'fruit_slice_arcade_best_score';
 
@@ -107,6 +108,21 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
     },
     [bestScore]
   );
+
+  // CrazyGames gameplay lifecycle tracking. Ads stay disabled during Basic Launch.
+  useEffect(() => {
+    let cancelled = false;
+    initializeCrazyGamesSdk()
+      .then(() => {
+        if (!cancelled) reportCrazyGamesGameplayState(gameState === 'PLAYING');
+      })
+      .catch(() => {
+        // The game must remain fully playable outside CrazyGames.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [gameState]);
 
   // Pause automatically if user switches apps or tabs on Android
   useEffect(() => {
