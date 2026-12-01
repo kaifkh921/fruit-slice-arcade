@@ -243,14 +243,16 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
       </header>
 
       {/* Main Play Arena */}
-      <main className="relative flex-1 w-full overflow-hidden">
-        <GameCanvas
-          gameState={gameState}
-          sessionKey={sessionKey}
-          bestScore={bestScore}
-          onHudUpdate={setHud}
-          onGameOver={handleGameOver}
-        />
+      <main className="arcade-main relative flex-1 w-full overflow-hidden">
+        <div className="arcade-playfield">
+          <GameCanvas
+            gameState={gameState}
+            sessionKey={sessionKey}
+            bestScore={bestScore}
+            onHudUpdate={setHud}
+            onGameOver={handleGameOver}
+          />
+        </div>
 
         {/* TITLE MENU OVERLAY */}
         {gameState === 'TITLE_MENU' && (
