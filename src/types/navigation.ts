@@ -24,12 +24,12 @@ export const ROUTE_SEO: Record<AppRoute, RouteSeoMeta> = {
   '/contact': {
     title: 'Contact Us – Fruit Slice Arcade Feedback & Support',
     description:
-      'Send feedback, report bugs, or share suggestions for Fruit Slice Arcade using our clean, privacy-respecting browser inquiry form.',
+      'Prepare feedback, report a bug, or share a suggestion about Fruit Slice Arcade using the browser-based contact form.',
   },
   '/privacy': {
     title: 'Privacy Policy – Fruit Slice Arcade',
     description:
-      'Read the Fruit Slice Arcade Privacy Policy. Zero ad trackers, zero third-party cookies, and transparent local browser storage for high scores and audio.',
+      'Learn how Fruit Slice Arcade uses local browser storage, hosting infrastructure, and external font resources, and how to manage saved game data.',
   },
   '/terms': {
     title: 'Terms and Conditions – Fruit Slice Arcade',

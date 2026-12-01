@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
+import { AdSenseSlot } from './components/AdSenseSlot';
 import { FruitSliceGameView } from './components/FruitSliceGameView';
 import { Navbar } from './components/Navbar';
 import { AboutPage } from './pages/AboutPage';
@@ -25,6 +26,14 @@ function updateSeoTags(route: AppRoute): void {
   setMeta('meta[property="og:description"]', seo.description);
   setMeta('meta[name="twitter:title"]', seo.title);
   setMeta('meta[name="twitter:description"]', seo.description);
+
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (canonical) {
+    const origin = window.location.origin;
+    canonical.href = `${origin}${route === '/' ? '/' : route}`;
+  }
+
+  setMeta('meta[property="og:url"]', `${window.location.origin}${route === '/' ? '/' : route}`);
 }
 
 export default function App() {
@@ -106,6 +115,8 @@ export default function App() {
         {route === '/privacy' && <PrivacyPage />}
         {route === '/terms' && <TermsPage onNavigate={navigate} />}
       </main>
+
+      {route === '/' && <AdSenseSlot />}
 
       <Footer onNavigate={navigate} onPlayNow={handlePlayNow} />
     </div>
