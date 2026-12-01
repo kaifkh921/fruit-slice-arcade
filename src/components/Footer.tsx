@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onPlayNow }) => {
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Fruit Slice Arcade. Free browser play with zero ad trackers.</p>
+          <p>© {new Date().getFullYear()} Fruit Slice Arcade. Free browser gameplay · No account required.</p>
           <p>Runs locally in your browser · Android &amp; Desktop Ready</p>
         </div>
       </div>
