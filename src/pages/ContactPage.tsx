@@ -225,7 +225,7 @@ export const ContactPage: React.FC = () => {
                 className="min-h-[48px] px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-[#09090f] font-display text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
               >
                 <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Submit Message</span>
+                <span>Prepare Message</span>
               </button>
             </div>
           </form>
