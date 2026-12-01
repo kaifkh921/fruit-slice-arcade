@@ -22,3 +22,5 @@ The command creates `fruit-slice-arcade-crazygames.zip`, containing a standalone
 - Verify the archive contains `index.html` at its root.
 - Upload original cover art and screenshots in the Developer Portal. Do not use copied or trademarked artwork.
 - Do not claim approval or monetization until CrazyGames confirms it.
+
+The generated upload ZIP excludes the main website sitemap, robots file, Search Console verification file, redirects, and any AdSense ads.txt file. The Search Console verification file remains untouched in the website repository.
