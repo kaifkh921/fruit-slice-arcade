@@ -232,8 +232,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onPlayNow, onNavigate }) => 
                 04. Privacy-First Local Scores
               </h3>
               <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-                Your personal high score and audio preference stay right in your browser storage—no
-                accounts, no ad networks, and zero third-party tracking scripts.
+                Your personal high score and audio preference stay in your browser storage. No account
+                or online leaderboard is required to play.
               </p>
             </div>
           </div>
