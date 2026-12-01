@@ -1,0 +1,54 @@
+
+name: Apply Fruit Slice Arcade Patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and apply patch
+        run: |
+          set -e
+
+          PATCH=$(find . -maxdepth 1 -name 'fruit-slice-arcade-github-patch*.zip' -print -quit)
+
+          if [ -z "$PATCH" ]; then
+            echo "Patch ZIP not found"
+            exit 1
+          fi
+
+          mkdir -p /tmp/game-patch
+          unzip -q "$PATCH" -d /tmp/game-patch
+
+          SOURCE="/tmp/game-patch/fruit-slice-arcade-main"
+
+          if [ ! -d "$SOURCE" ]; then
+            echo "Expected project folder missing"
+            exit 1
+          fi
+
+          cp -a "$SOURCE/." .
+          rm "$PATCH"
+
+      - name: Commit updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to apply"
+            exit 0
+          fi
+
+          git commit -m "Apply Fruit Slice Arcade improvements"
+          git push
+          
