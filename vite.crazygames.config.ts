@@ -1,16 +1,38 @@
-import { defineConfig, mergeConfig } from 'vite';
-import baseConfig from './vite.config';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig } from 'vite';
 
-export default defineConfig(async (env) => {
-  const base = typeof baseConfig === 'function' ? await baseConfig(env) : baseConfig;
-  return mergeConfig(base, {
-    base: './',
-    build: {
-      outDir: 'dist-crazygames',
-      emptyOutDir: true,
-      rollupOptions: {
-        input: 'crazygames.html',
+export default defineConfig({
+  base: './',
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'copy-unbundled-src-assets',
+      apply: 'build',
+      closeBundle(error?: Error): void {
+        if (error) return;
+        const distDir = path.resolve(__dirname, 'dist-crazygames');
+        const srcAssets = path.resolve(__dirname, 'src/assets');
+        const distAssets = path.resolve(distDir, 'src/assets');
+        if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+          fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+        }
       },
     },
-  });
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, '.'),
+    },
+  },
+  build: {
+    outDir: 'dist-crazygames',
+    emptyOutDir: true,
+    rollupOptions: {
+      input: path.resolve(__dirname, 'crazygames.html'),
+    },
+  },
 });
