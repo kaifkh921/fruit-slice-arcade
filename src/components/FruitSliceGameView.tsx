@@ -164,7 +164,7 @@ export const FruitSliceGameView: React.FC<FruitSliceGameViewProps> = ({
           <button
             type="button"
             onClick={onExitToSite}
-            className={`${showExitButton ? "" : "hidden"} min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-lg bg-[#2f1d11] hover:bg-[#3b2516] active:scale-95 border border-amber-200/15 text-amber-100 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className={`${showExitButton ? "" : "hidden"} min-w-[44px] min-h-[44px] px-2 flex items-center justify-center gap-1.5 rounded-lg bg-[#2f1d11] hover:bg-[#3b2516] active:scale-95 border border-amber-200/15 text-amber-100 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400`}
             aria-label="Back to website"
             title="Back to website"
           >
