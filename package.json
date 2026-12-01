@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "build:crazygames": "vite build --config vite.crazygames.config.ts && node scripts/package-crazygames.mjs"
+    "build:crazygames": "tsc --noEmit && vite build --config vite.crazygames.config.ts && node scripts/package-crazygames.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
