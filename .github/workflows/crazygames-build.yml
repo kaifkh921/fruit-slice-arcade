@@ -1,0 +1,36 @@
+name: Build CrazyGames upload ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - crazygames-upload-package
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build CrazyGames package
+        run: bun run build:crazygames
+      - name: Check package size and file count
+        run: |
+          du -sh dist-crazygames
+          find dist-crazygames -type f | wc -l
+      - name: Upload CrazyGames ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: fruit-slice-arcade-crazygames
+          path: fruit-slice-arcade-crazygames.zip
+          if-no-files-found: error
+          retention-days: 14
