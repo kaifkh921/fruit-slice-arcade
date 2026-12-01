@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fruit-slice-arcade-f9yr.vercel.app/sitemap.xml
