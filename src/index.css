@@ -87,6 +87,11 @@
     margin-bottom: 6px;
   }
 
+  .arcade-title-emblem > svg {
+    width: 52px;
+    height: 52px;
+  }
+
   .arcade-title-heading {
     font-size: clamp(1.35rem, 4.5vw, 1.8rem);
     line-height: 1.15;
